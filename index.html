@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial: Make a Random Dress-Up Character</title>
+  <style>
+    /* Page background and text */
+    body {
+      margin: 0; /* no default margin */
+      background: #f3e9f7; /* light purple */
+      color: #333; /* dark grey text */
+      font-family: sans-serif; /* simple font */
+      line-height: 1.6; /* space between lines of text */
+    }
+
+    /* Main column, centered on the page */
+    main {
+      max-width: 760px; /* not too wide to read comfortably */
+      margin: 0 auto; /* center the column */
+      padding: 1rem 1.5rem 4rem; /* space inside the column */
+    }
+
+    /* Titles */
+    h1 {
+      color: #7b2d8e; /* purple title */
+      text-align: center; /* centered */
+    }
+
+    /* One box per step */
+    section {
+      background: white; /* white card */
+      border-radius: 12px; /* rounded corners */
+      padding: 0.5rem 1.5rem 1rem; /* space inside the card */
+      margin: 1.5rem 0; /* space between cards */
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* soft shadow */
+    }
+
+    h2 {
+      color: #7b2d8e; /* purple step titles */
+    }
+
+    /* Code blocks */
+    pre {
+      background: #2d2a32; /* dark background */
+      color: #f8f8f2; /* light text */
+      padding: 1rem; /* space around the code */
+      border-radius: 8px; /* rounded corners */
+      overflow-x: auto; /* scroll sideways if the code is too wide */
+    }
+
+    /* Short code inside a sentence */
+    code {
+      background: #efe3f4; /* light purple background */
+      padding: 0 0.3rem; /* a little space left and right */
+      border-radius: 4px; /* rounded corners */
+    }
+
+    /* Code inside a dark block keeps the dark style */
+    pre code {
+      background: none; /* no extra background */
+      padding: 0; /* no extra space */
+    }
+
+    /* "Try it" boxes */
+    .try {
+      background: #e6f7e9; /* light green */
+      border-left: 5px solid #3aa655; /* green bar on the left */
+      padding: 0.5rem 1rem; /* space inside */
+      border-radius: 4px; /* rounded corners */
+    }
+
+    /* Optional information boxes */
+    details {
+      background: #fff6d6; /* light yellow */
+      border-left: 5px solid #e0b000; /* yellow bar on the left */
+      padding: 0.5rem 1rem; /* space inside */
+      border-radius: 4px; /* rounded corners */
+      margin: 1rem 0; /* space above and below */
+    }
+
+    summary {
+      cursor: pointer; /* show a hand when hovering */
+      font-weight: bold; /* bold text */
+    }
+
+    /* Live example shown in "Step 0": the finished page in a frame */
+    .demo {
+      display: block; /* so it can be centered with auto margins */
+      width: 100%; /* as wide as the card... */
+      max-width: 420px; /* ...but not wider than 420px */
+      height: 650px; /* tall enough for the character and the button */
+      margin: 1rem auto; /* centered, with space above and below */
+      border: 2px solid #7b2d8e; /* purple frame */
+      border-radius: 8px; /* rounded corners */
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <h1>Make a Random Dress-Up Character</h1>
+
+  <p>
+    In this tutorial you will build a web page that shows a <strong>different
+    character every time you refresh it</strong>. You will write everything
+    yourself, one small step at a time. After each step, look at your page in
+    the browser to check that it works.
+  </p>
+
+  <p>
+    Green boxes are things to try. Yellow boxes
+    (click on them!) are optional extra information.
+  </p>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 0: What you will make</h2>
+    <p>
+      You will make a web page that shows a dress-up character, like this one:
+    </p>
+
+    <iframe class="demo" src="final-page.html" title="The finished dress-up page"></iframe>
+
+    <p>Click the "New character" button to try it!</p>
+
+    <p>
+      The special part: <strong>every time you refresh the page, the computer
+      picks a new body, new clothes, a new face and a new hairstyle</strong>.
+      You will also add a button to get a new character.
+    </p>
+
+    <p>You will learn how to:</p>
+    <ul>
+      <li>use <strong>HTML</strong> to put pictures on a page,</li>
+      <li>use <strong>CSS</strong> to stack the pictures on top of each other and make the page pretty,</li>
+      <li>use <strong>JavaScript</strong> to choose pieces at random.</li>
+    </ul>
+
+    <details>
+      <summary>The big idea</summary>
+      <p>
+        The character is not one picture. It is made of many see-through
+        pictures (body, shoes, top, eyes, hair...) placed on top of each other,
+        like stickers. To make a new character, we just choose different
+        stickers.
+      </p>
+    </details>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 1: Get ready</h2>
+    <p>You need:</p>
+    <ul>
+      <li>
+        A folder with the <code>images</code> folder inside it.
+        <a href="5-BASICS.zip" download>Download the images (5-BASICS.zip)</a>,
+        then unzip it.
+      </li>
+      <li>A code editor (for example VS Code).</li>
+      <li>A web browser (Chrome, Firefox, Edge...).</li>
+    </ul>
+    <p>
+      Inside <code>images</code> there are lots of pictures, one for each
+      piece of the character: the body, the hair, the shoes... Open a few of
+      them to see what they look like.
+    </p>
+    <p>
+      Notice the names. They all look like <code>basics_body1.png</code>,
+      <code>basics_eyes3.png</code>, <code>basics_hairA_2.png</code>...
+      Later we will use these names to pick pieces at random.
+    </p>
+
+    <details>
+      <summary>Why are the pictures see-through?</summary>
+      <p>
+        The pictures are PNG files with a transparent background. That means
+        we can put them on top of each other, like stickers, and we will see
+        all of them together as one character.
+      </p>
+    </details>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 2: Create your page</h2>
+    <p>
+      In the same folder as <code>images</code> (not inside it!), create a new
+      file called <code>index.html</code> and type this:
+    </p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Dress-Up Studio&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <div class="try">
+      <strong>Try it:</strong> Double-click <code>index.html</code> to open it
+      in your browser. You should see the word "Hello!".
+      Whenever you change the file, save it and press <strong>F5</strong> in
+      the browser to see the change.
+    </div>
+
+    <details>
+      <summary>What does all this mean?</summary>
+      <p>
+        HTML is made of <em>tags</em> like <code>&lt;h1&gt;</code>. Most tags
+        have an opening part and a closing part with a slash:
+        <code>&lt;h1&gt;...&lt;/h1&gt;</code>.
+      </p>
+      <ul>
+        <li><code>&lt;head&gt;</code> holds information about the page, such as its title.</li>
+        <li><code>&lt;body&gt;</code> holds what you actually see on the page.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>What is the <code>viewport</code> line?</summary>
+      <p>
+        Phones pretend to have a big screen and then shrink the page to fit,
+        which makes everything tiny. The line
+        <code>&lt;meta name="viewport" ...&gt;</code> tells the browser to use
+        the real width of the device instead. Your page then looks right on a
+        phone or a tablet, as well as on a computer.
+      </p>
+    </details>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 3: Show a picture</h2>
+    <p>
+      Replace the <code>&lt;h1&gt;Hello!&lt;/h1&gt;</code> line with a picture
+      of a body:
+    </p>
+<pre><code>&lt;body&gt;
+  &lt;img src="images/basics_body1.png" alt="body"&gt;
+&lt;/body&gt;</code></pre>
+
+    <div class="try">
+      <strong>Try it:</strong> Save and refresh. Then change
+      <code>body1</code> to <code>body2</code>, <code>body3</code>... and see
+      what happens.
+    </div>
+
+    <details>
+      <summary>What is <code>src</code> and <code>alt</code>?</summary>
+      <p>
+        <code>src</code> tells the browser where to find the picture.
+        <code>images/basics_body1.png</code> means "the file
+        <code>basics_body1.png</code> inside the <code>images</code> folder".
+        <code>alt</code> is a short description, used if the picture cannot be
+        shown.
+      </p>
+    </details>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 4: Add clothes (and a problem!)</h2>
+    <p>
+      Let's add shoes. We put the pictures inside a <code>&lt;div&gt;</code>,
+      which is a box that groups things together. Give the box an
+      <code>id</code> so we can talk about it later:
+    </p>
+<pre><code>&lt;body&gt;
+  &lt;div id="character"&gt;
+    &lt;img src="images/basics_body1.png" alt="body"&gt;
+    &lt;img src="images/basics_shoes1.png" alt="shoes"&gt;
+  &lt;/div&gt;
+&lt;/body&gt;</code></pre>
+
+    <div class="try">
+      <strong>Try it:</strong> Save and refresh. The shoes appear
+      <em>under</em> the body instead of on the feet. Pictures are placed one
+      after the other, like words in a sentence. We want them stacked on top of
+      each other instead. We will fix this with CSS in the next step.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 5: Stack the pictures with CSS</h2>
+    <p>
+      CSS is the language used to style a page. Add a <code>&lt;style&gt;</code>
+      block inside the <code>&lt;head&gt;</code>, just after the
+      <code>&lt;title&gt;</code> line:
+    </p>
+<pre><code>&lt;style&gt;
+  #character {
+    position: relative;
+    width: 400px;
+  }
+
+  #character img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+&lt;/style&gt;</code></pre>
+
+    <div class="try">
+      <strong>Try it:</strong> Save and refresh. The shoes are now on the feet.
+      But the box has no height, so the page looks empty below. We need one more rule.
+    </div>
+
+    <p>
+      The first picture (the body) will decide the height of the box. Add this
+      rule after the two others, inside <code>&lt;style&gt;</code>:
+    </p>
+<pre><code>  #character img:first-child {
+    position: relative;
+    display: block;
+  }</code></pre>
+
+    <details>
+      <summary>How does this work?</summary>
+      <ul>
+        <li><code>#character</code> means "the element with the id
+          <code>character</code>" (our box).</li>
+        <li><code>#character img</code> means "all the pictures inside the box".</li>
+        <li><code>position: absolute</code> lets a picture sit exactly at a
+          place in the box (here the top-left corner, because of
+          <code>top: 0</code> and <code>left: 0</code>). Pictures placed like
+          this overlap each other.</li>
+        <li><code>position: relative</code> on the box tells the pictures to
+          measure their position from the box and not from the whole page.</li>
+        <li><code>width: 100%</code> makes each picture as wide as the box.
+          Since all the pictures have the same size, they fit perfectly.</li>
+        <li><code>img:first-child</code> is the first picture only. It stays
+          a normal picture, so the box grows to its height.</li>
+      </ul>
+    </details>
+
+    <div class="try">
+      <strong>Try it:</strong> Add more layers inside the box, for example
+      <code>basics_top1.png</code>, <code>basics_eyes1.png</code>,
+      <code>basics_mouth1.png</code> and <code>basics_hairA_1.png</code>.
+      The order matters: the last one is on top.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 6: Make the page look nicer</h2>
+    <p>Add these rules inside <code>&lt;style&gt;</code> too:</p>
+<pre><code>body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #f3e9f7;
+  font-family: sans-serif;
+}</code></pre>
+    <p>
+      Also change the width rule of <code>#character</code> to
+      <code>width: min(90vw, 500px);</code>.
+    </p>
+
+    <div class="try">
+      <strong>Try it:</strong> Change the color <code>#f3e9f7</code> to
+      another one, for example <code>pink</code> or <code>lightblue</code>.
+    </div>
+
+    <details>
+      <summary>What do these lines do?</summary>
+      <ul>
+        <li><code>margin: 0</code> removes the empty border around the page.</li>
+        <li><code>min-height: 100vh</code> makes the page at least as tall as the window (<code>vh</code> = 1% of the window height).</li>
+        <li><code>display: flex</code> with <code>flex-direction: column</code>
+          puts things in a column, and
+          <code>align-items</code> and <code>justify-content</code> center them.</li>
+        <li><code>gap</code> adds space between the things.</li>
+        <li><code>min(90vw, 500px)</code> means "90% of the window width, but never more than 500 pixels".</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 7: Let JavaScript add the pictures</h2>
+    <p>
+      We want the computer to choose the pictures, so we will stop writing
+      them by hand. Delete all the <code>&lt;img&gt;</code> lines inside the
+      box, so it is empty:
+    </p>
+<pre><code>&lt;div id="character"&gt;&lt;/div&gt;</code></pre>
+    <p>
+      Now add a <code>&lt;script&gt;</code> just before
+      <code>&lt;/body&gt;</code>. JavaScript is the language that makes pages
+      do things.
+    </p>
+<pre><code>&lt;script&gt;
+  const layers = ["body1", "shoes1", "top1", "eyes1", "mouth1", "hairA_1"];
+
+  const container = document.getElementById("character");
+
+  for (const name of layers) {
+    const img = document.createElement("img");
+    img.src = "images/basics_" + name + ".png";
+    img.alt = name;
+    container.appendChild(img);
+  }
+&lt;/script&gt;</code></pre>
+
+    <div class="try">
+      <strong>Try it:</strong> Save and refresh. You should see the same
+      character as before, but now made by the computer!
+    </div>
+
+    <details>
+      <summary>What does this code do?</summary>
+      <ul>
+        <li><code>layers</code> is a <em>list</em> of the picture names, from the back to the front.</li>
+        <li><code>document.getElementById("character")</code> finds our box on the page.</li>
+        <li><code>for (const name of layers)</code> repeats the lines inside the
+          curly brackets once for each name in the list.</li>
+        <li>Inside, we create a new picture, tell it which file to use, and put it in the box.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 8: Choose at random</h2>
+    <p>
+      Let's write our first <em>function</em>: a small recipe that we can use
+      again and again. This one picks a random item from a list. Put it at the
+      start of your script:
+    </p>
+<pre><code>// Return a random item from a list.
+function pick(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}</code></pre>
+
+    <p>Now try it. Change the first line of the <code>layers</code> list like this:</p>
+<pre><code>const layers = [pick(["body1", "body2", "body3"]), "shoes1", "top1", "eyes1", "mouth1", "hairA_1"];</code></pre>
+
+    <div class="try">
+      <strong>Try it:</strong> Press <strong>F5</strong> several times. The
+      body changes!
+    </div>
+
+    <details>
+      <summary>How does <code>pick</code> work?</summary>
+      <ul>
+        <li><code>Math.random()</code> gives a random number between 0 and 1 (like 0.37).</li>
+        <li>Multiplied by the length of the list (say 3), we get a number between 0 and 3 (like 1.11).</li>
+        <li><code>Math.floor</code> rounds it down (to 1).</li>
+        <li><code>list[1]</code> is the second item of the list. Lists start counting at 0!</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 9: A second function to avoid typing</h2>
+    <p>
+      Typing <code>"body1", "body2", "body3"...</code> is boring. Most parts
+      have 5 versions, numbered 1 to 5. Let's write a function that makes the
+      list <code>[1, 2, 3, 4, 5]</code> for us:
+    </p>
+<pre><code>// Return the numbers 1 to n as a list, e.g. range(3) gives [1, 2, 3].
+function range(n) {
+  return Array.from({ length: n }, function (_, i) { return i + 1; });
+}</code></pre>
+
+    <p>Now we can pick a random number from 1 to 5, and stick it after the name:</p>
+<pre><code>const layers = [
+  "body" + pick(range(5)),
+  "shoes" + pick(range(5)),
+  "top" + pick(range(5)),
+  "eyes" + pick(range(5)),
+  "eyebrow" + pick(range(5)),
+  "eyelashes" + pick(range(5)),
+  "mouth" + pick(range(4)),
+  "hairA_" + pick(range(5)),
+];</code></pre>
+
+    <div class="try">
+      <strong>Try it:</strong> Refresh a few times. You now get a different
+      character each time! Notice that the mouth uses <code>range(4)</code>
+      because there are only 4 mouth pictures.
+    </div>
+
+    <details>
+      <summary>How does <code>range</code> work?</summary>
+      <p>
+        <code>Array.from</code> builds a list of <code>n</code> items. For
+        each item, it calls our small function, which receives the position
+        <code>i</code> (starting at 0) and returns <code>i + 1</code>. So we
+        get 1, 2, 3... up to n. You can just use it without understanding every detail.
+      </p>
+    </details>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 10: More styles of clothes and hair</h2>
+    <p>
+      Look in the <code>images</code> folder again. There are several kinds of
+      tops, bottoms and hair: <code>top</code>, <code>topB_</code>,
+      <code>topC_</code>, and <code>hairA_</code> to <code>hairE_</code>.
+      Let's choose the kind at random too. Put this just above
+      <code>const layers</code>:
+    </p>
+<pre><code>const bottoms = ["bottom", "bottomB_", "bottomC_"];
+const tops = ["top", "topB_", "topC_"];
+const hairs = ["hairA_", "hairB_", "hairC_", "hairD_", "hairE_"];</code></pre>
+
+    <p>Then update the <code>layers</code> list, with the bottom added too:</p>
+<pre><code>const layers = [
+  "body" + pick(range(5)),
+  "shoes" + pick(range(5)),
+  pick(bottoms) + pick(range(5)),
+  pick(tops) + pick(range(5)),
+  "eyes" + pick(range(5)),
+  "eyebrow" + pick(range(5)),
+  "eyelashes" + pick(range(5)),
+  "mouth" + pick(range(4)),
+  pick(hairs) + pick(range(4)),
+];</code></pre>
+
+    <div class="try">
+      <strong>Try it:</strong> Refresh many times. Do you see different
+      clothes and hairstyles?
+    </div>
+
+    <details>
+      <summary>Why <code>range(4)</code> for the hair?</summary>
+      <p>
+        <code>hairB_</code> only has 4 pictures (1 to 4), while the others have 5.
+        Using 4 for all hairstyles is the simplest way to be safe. Can you find a
+        way to use all 5 pictures for the other hairstyles? (Hint: store the
+        number of pictures next to each name, like
+        <code>["hairA_", 5]</code>.)
+      </p>
+    </details>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Step 11: A button for a new character</h2>
+    <p>Add a button under the box in the HTML:</p>
+<pre><code>&lt;div id="character"&gt;&lt;/div&gt;
+&lt;button onclick="location.reload()"&gt;New character&lt;/button&gt;</code></pre>
+
+    <div class="try">
+      <strong>Try it:</strong> Click the button. It refreshes the page, just
+      like F5, so you get a new character.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Well done!</h2>
+    <p>
+      You made a page that creates a random character using HTML, CSS and
+      JavaScript.
+    </p>
+
+    <details>
+      <summary>Stuck? See the complete page</summary>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Dress-Up Studio&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: #f3e9f7;
+      font-family: sans-serif;
+    }
+
+    #character {
+      position: relative;
+      width: min(90vw, 500px);
+    }
+
+    #character img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+
+    #character img:first-child {
+      position: relative;
+      display: block;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="character"&gt;&lt;/div&gt;
+  &lt;button onclick="location.reload()"&gt;New character&lt;/button&gt;
+
+  &lt;script&gt;
+    // Return a random item from a list.
+    function pick(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    // Return the numbers 1 to n as a list, e.g. range(3) gives [1, 2, 3].
+    function range(n) {
+      return Array.from({ length: n }, function (_, i) { return i + 1; });
+    }
+
+    const bottoms = ["bottom", "bottomB_", "bottomC_"];
+    const tops = ["top", "topB_", "topC_"];
+    const hairs = ["hairA_", "hairB_", "hairC_", "hairD_", "hairE_"];
+
+    // From the back to the front.
+    const layers = [
+      "body" + pick(range(5)),
+      "shoes" + pick(range(5)),
+      pick(bottoms) + pick(range(5)),
+      pick(tops) + pick(range(5)),
+      "eyes" + pick(range(5)),
+      "eyebrow" + pick(range(5)),
+      "eyelashes" + pick(range(5)),
+      "mouth" + pick(range(4)),
+      pick(hairs) + pick(range(4)),
+    ];
+
+    const container = document.getElementById("character");
+
+    for (const name of layers) {
+      const img = document.createElement("img");
+      img.src = "images/basics_" + name + ".png";
+      img.alt = name;
+      container.appendChild(img);
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </details>
+
+    <h3>Ideas to go further</h3>
+    <ul>
+      <li>Change the background color and the font.</li>
+      <li>Add a title above the character.</li>
+      <li>Use all 5 hair pictures for the hairstyles that have them.</li>
+      <li>Add a second button that picks only a new outfit and keeps the face.</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>
