@@ -165,14 +165,27 @@
     <h2>Step 1: Get ready</h2>
     <p>You need:</p>
     <ul>
-      <li>
-        A folder with the <code>images</code> folder inside it.
-        <a href="5-BASICS.zip" download>Download the images (5-BASICS.zip)</a>,
-        then unzip it.
-      </li>
       <li>A code editor (for example VS Code).</li>
       <li>A web browser (Chrome, Firefox, Edge...).</li>
+      <li>
+        The images. Set them up like this:
+        <ol>
+          <li>Create an empty folder called <code>dress-up</code>.</li>
+          <li>
+            <a href="5-BASICS.zip" download>Download the images (5-BASICS.zip)</a>
+            and unzip it into the <code>dress-up</code> folder. This creates a
+            folder called <code>5-BASICS</code>.
+          </li>
+          <li>Rename the <code>5-BASICS</code> folder to <code>images</code>.</li>
+        </ol>
+      </li>
     </ul>
+    <p>You should now have this:</p>
+<pre><code>dress-up/
+  images/
+    basics_body1.png
+    basics_eyes3.png
+    ...</code></pre>
     <p>
       Inside <code>images</code> there are lots of pictures, one for each
       piece of the character: the body, the hair, the shoes... Open a few of
@@ -198,7 +211,7 @@
   <section>
     <h2>Step 2: Create your page</h2>
     <p>
-      In the same folder as <code>images</code> (not inside it!), create a new
+      In the <code>dress-up</code> folder, next to <code>images</code> (not inside it!), create a new
       file called <code>index.html</code> and type this:
     </p>
 <pre><code>&lt;!DOCTYPE html&gt;
@@ -231,6 +244,13 @@
         <li><code>&lt;head&gt;</code> holds information about the page, such as its title.</li>
         <li><code>&lt;body&gt;</code> holds what you actually see on the page.</li>
       </ul>
+    </details>
+
+    <details>
+      <summary>What is the <code>charset</code> line?</summary>
+      <p>
+        Without this line, some characters like emojis could show up as strange symbols.
+      </p>
     </details>
 
     <details>
@@ -308,7 +328,9 @@
 <pre><code>&lt;style&gt;
   #character {
     position: relative;
-    width: 400px;
+    width: 350px;
+    border: 5px dotted orchid;
+    border-radius: 15px;
   }
 
   #character img {
@@ -377,12 +399,14 @@
 }</code></pre>
     <p>
       Also change the width rule of <code>#character</code> to
-      <code>width: min(90vw, 500px);</code>.
+      <code>width: min(90vw, 350px);</code>.
     </p>
 
     <div class="try">
       <strong>Try it:</strong> Change the color <code>#f3e9f7</code> to
       another one, for example <code>pink</code> or <code>lightblue</code>.
+      To learn more about web colors and find lots of names and codes, visit the
+      <a href="https://www.w3schools.com/colors/" target="_blank" rel="noopener">W3Schools colors page ↗</a>.
     </div>
 
     <details>
@@ -394,7 +418,7 @@
           puts things in a column, and
           <code>align-items</code> and <code>justify-content</code> center them.</li>
         <li><code>gap</code> adds space between the things.</li>
-        <li><code>min(90vw, 500px)</code> means "90% of the window width, but never more than 500 pixels".</li>
+        <li><code>min(90vw, 350px)</code> means "90% of the window width, but never more than 350 pixels".</li>
       </ul>
     </details>
   </section>
@@ -414,7 +438,7 @@
       do things.
     </p>
 <pre><code>&lt;script&gt;
-  const layers = ["body1", "shoes1", "top1", "eyes1", "mouth1", "hairA_1"];
+  const layers = ["body1", "shoes1", "bottom1", "top1", "eyes1", "mouth1", "hairA_1"];
 
   const container = document.getElementById("character");
 
@@ -457,7 +481,7 @@ function pick(list) {
 }</code></pre>
 
     <p>Now try it. Change the first line of the <code>layers</code> list like this:</p>
-<pre><code>const layers = [pick(["body1", "body2", "body3"]), "shoes1", "top1", "eyes1", "mouth1", "hairA_1"];</code></pre>
+<pre><code>const layers = [pick(["body1", "body2", "body3"]), "shoes1", "bottom1", "top1", "eyes1", "mouth1", "hairA_1"];</code></pre>
 
     <div class="try">
       <strong>Try it:</strong> Press <strong>F5</strong> several times. The
@@ -492,6 +516,7 @@ function range(n) {
 <pre><code>const layers = [
   "body" + pick(range(5)),
   "shoes" + pick(range(5)),
+  "bottom" + pick(range(5)),
   "top" + pick(range(5)),
   "eyes" + pick(range(5)),
   "eyebrow" + pick(range(5)),
@@ -605,7 +630,9 @@ const hairs = ["hairA_", "hairB_", "hairC_", "hairD_", "hairE_"];</code></pre>
 
     #character {
       position: relative;
-      width: min(90vw, 500px);
+      width: min(90vw, 350px);
+      border: 5px dotted orchid;
+      border-radius: 15px;
     }
 
     #character img {
@@ -673,6 +700,26 @@ const hairs = ["hairA_", "hairB_", "hairC_", "hairD_", "hairE_"];</code></pre>
       <li>Use all 5 hair pictures for the hairstyles that have them.</li>
       <li>Add a second button that picks only a new outfit and keeps the face.</li>
     </ul>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>To learn more</h2>
+    <p>The <strong>W3Schools</strong> website has free tutorials for the three languages you used:</p>
+    <ul>
+      <li><a href="https://www.w3schools.com/html/" target="_blank" rel="noopener">HTML tutorial ↗</a></li>
+      <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener">CSS tutorial ↗</a></li>
+      <li><a href="https://www.w3schools.com/js/" target="_blank" rel="noopener">JavaScript tutorial ↗</a></li>
+    </ul>
+  </section>
+
+  <!-- ============================================================ -->
+  <section>
+    <h2>Credits</h2>
+    <p>
+      All the images used in this tutorial are by <strong><a href="https://maellemarylloup.itch.io/" target="_blank" rel="noopener">MaelleMarylloup ↗</a></strong>.
+      Check her website to find plenty of other characters, clothes, accessories, etc.</a>
+    </p>
   </section>
 
 </main>
